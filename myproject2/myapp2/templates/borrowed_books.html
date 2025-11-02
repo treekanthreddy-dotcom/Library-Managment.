@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My Borrowed Books{% endblock %}
+{% block content %}
+<h2>📖 My Borrowed Books</h2>
+{% if borrows %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for borrow in borrows %}
+        <tr>
+            <td>{{ borrow.book.title }}</td>
+            <td>{{ borrow.borrow_date }}</td>
+            <td>{{ borrow.return_date }}</td>
+            <td><a href="{% url 'return_book' borrow.id %}">Return</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No borrowed books.</p>
+{% endif %}
+{% endblock %}
